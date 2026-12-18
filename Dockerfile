@@ -1,7 +1,7 @@
 # AR-8: built only in CI (.github/workflows), never pushed from a local machine.
 # Node 26 pinned by the multi-arch index digest; Dependabot keeps it current.
 
-FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS build
+FROM node:26.15.1-trixie-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -13,7 +13,7 @@ COPY . .
 ARG COMMIT_SHA=unknown
 RUN COMMIT_SHA=$COMMIT_SHA NODE_OPTIONS=--dns-result-order=ipv4first npm run build
 
-FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS runtime
+FROM node:26.15.1-trixie-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS runtime
 ARG COMMIT_SHA=unknown
 LABEL org.opencontainers.image.source="https://github.com/j620656786206/qbittorrent-react-ui" \
       org.opencontainers.image.revision="$COMMIT_SHA"
